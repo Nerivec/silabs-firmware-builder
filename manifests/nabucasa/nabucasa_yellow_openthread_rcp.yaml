@@ -7,7 +7,7 @@ toolchain: "gcc:14.2.1"
 
 gbl:
   fw_type: openthread_rcp
-  baudrate: 921600
+  baudrate: 460800
   fw_variant: hw_flow
 
 add_components:
@@ -22,7 +22,7 @@ c_defines:
   # SDK bug: the PCLK divider is set to 1 for the MGM210, it is set to 2 everywhere else
   SL_CLOCK_MANAGER_PCLK_DIVIDER: SL_CLOCK_MANAGER_PCLK_DIV_MIN
 
-  SL_IOSTREAM_USART_VCOM_BAUDRATE: 921600
+  SL_IOSTREAM_USART_VCOM_BAUDRATE: 460800
   SL_IOSTREAM_USART_VCOM_FLOW_CONTROL_TYPE: usartHwFlowControlCtsAndRts
 
   SL_IOSTREAM_USART_VCOM_PERIPHERAL: USART0
