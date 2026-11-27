@@ -119,12 +119,13 @@ configuration:
     condition:
       - cmsis_rtos2
   # custom from zigbee_ncp_uart_hw
+  # https://docs.silabs.com/gecko-platform/latest/platform-service/iostream-uart#rx-buffer-size
   - name: SL_IOSTREAM_USART_VCOM_RX_BUFFER_SIZE
-    value: 128
+    value: 512
     condition:
       - iostream_usart
   - name: SL_IOSTREAM_EUSART_VCOM_RX_BUFFER_SIZE
-    value: 128
+    value: 512
     condition:
       - iostream_eusart
   - name: SL_ZIGBEE_BROADCAST_TABLE_SIZE

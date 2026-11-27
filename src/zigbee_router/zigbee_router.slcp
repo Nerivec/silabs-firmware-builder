@@ -185,12 +185,13 @@ configuration:
   - name: SL_ZIGBEE_AF_PLUGIN_TRUST_CENTER_KEEPALIVE_DEFAULT_JITTER_PERIOD_SECONDS
     value: 300
   # custom from zigbee_z4_light & zigbee_gp_z3_light_combo
+  # https://docs.silabs.com/gecko-platform/latest/platform-service/iostream-uart#rx-buffer-size
   - name: SL_IOSTREAM_USART_VCOM_RX_BUFFER_SIZE
-    value: 64
+    value: 128
     condition:
       - iostream_usart
   - name: SL_IOSTREAM_EUSART_VCOM_RX_BUFFER_SIZE
-    value: 64
+    value: 128
     condition:
       - iostream_eusart
   - name: SL_ZIGBEE_BROADCAST_TABLE_SIZE
