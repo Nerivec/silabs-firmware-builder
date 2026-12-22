@@ -13,8 +13,8 @@ sdk:
 toolchain_settings: []
 
 sdk_extension:
-  - id: router_eui64_unique
-    vendor: nabucasa
+  - id: router_custom
+    vendor: nerivec
     version: 1.0.0
   - id: router_beacon_filter
     vendor: nabucasa
@@ -69,9 +69,9 @@ component:
   # custom from zigbee_z4_light & zigbee_gp_z3_light_combo
   - id: rail_util_rssi
   - id: zigbee_concentrator
-  - id: router_eui64_unique
-    package: router_eui64_unique
-    vendor: nabucasa
+  - id: router_custom
+    package: router_custom
+    vendor: nerivec
   - id: router_beacon_filter
     package: router_beacon_filter
     vendor: nabucasa

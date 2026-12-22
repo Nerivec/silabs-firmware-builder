@@ -1,0 +1,16 @@
+id: router_custom
+label: Router custom
+package: custom
+description: Make the build customizable
+category: Zigbee|Router
+quality: production
+source:
+  - path: src/router_custom.c
+provides:
+  - name: router_custom
+requires:
+  - name: token_manager
+  - name: zigbee_debug_print
+toolchain_settings:
+  - option: gcc_linker_option
+    value: "-Wl,--wrap=sl_token_manager_get_data"
