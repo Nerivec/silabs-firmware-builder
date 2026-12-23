@@ -7,10 +7,6 @@ on:
         type: string
         description: "Manifest glob"
         required: false
-      debug:
-        type: boolean
-        description: "Output build data to artifacts"
-        required: false
       build_image:
         type: string
         description: "GHCR image to run the build with (NOTE: will be rebuilt if outdated, which requires permissions)"
@@ -23,23 +19,6 @@ env:
   REGISTRY: ghcr.io
 
 jobs:
-  run-pre-commit:
-    name: Run pre-commit
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-
-      - name: Install pre-commit
-        run: |
-          pip install pre-commit
-          pre-commit install
-
-      - name: Run pre-commit
-        run: |
-          pre-commit run --show-diff-on-failure --color=always --all-files
-
   check-container:
     name: Check if container build needed
     runs-on: ubuntu-latest
@@ -64,7 +43,7 @@ jobs:
         id: read-repo-info
         run: |
           base_image=$(echo "${{ inputs.build_image || github.repository }}" | awk '{print tolower($0)}')
-          tag_name=$(echo "${{ hashFiles('Dockerfile', 'requirements.txt') }}" | cut -c-16)
+          tag_name=$(echo "${{ hashFiles('Dockerfile') }}" | cut -c-16)
 
           image_name=$base_image
           build_image=true
@@ -155,27 +134,12 @@ jobs:
           # image build (HOME=/root). Restore it for this step.
           export HOME=/root
 
-          /opt/venv/bin/python3 tools/build_project.py \
-            --manifest "${{ matrix.manifest }}" \
-            --build-dir build \
-            --output-dir outputs \
-            --output gbl \
-            --output hex \
-            --output out \
-            --repo-owner "$GITHUB_REPOSITORY_OWNER" \
-            --repo-hash $(git rev-parse --short=8 "$GITHUB_SHA")
+          chmod +x tools/*.sh
+          tools/build_project.sh "${{ matrix.manifest }}"
 
           # Get the basename of the GBL in `outputs`
           output_basename=$(basename -- $(basename -- $(ls -1 outputs/*.gbl | head -n 1)) .gbl)
           echo "output_basename=$output_basename" >> $GITHUB_OUTPUT
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ inputs.debug }}
-        with:
-          name: build_dir_${{ steps.build-firmware.outputs.output_basename }}
-          path: build/*
-          compression-level: 9
-          include-hidden-files: true
 
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

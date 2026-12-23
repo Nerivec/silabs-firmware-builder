@@ -1,16 +1,10 @@
 name: NabuCasa ZBT-2 Zigbee NCP
 device: EFR32MG24A420F1536IM40
 base_project: src/zigbee_ncp
-filename: "{manifest_name}_{sdk_version}_{fw_version}_{baudrate}_{fw_variant}"
 sdk: "simplicity_sdk:2026.6.2"
 toolchain: "gcc:14.2.1"
 
-gbl:
-  fw_type: zigbee_ncp
-  baudrate: 460800
-  fw_variant: hw_flow
-
-c_defines:
+configuration:
   SL_IOSTREAM_EUSART_VCOM_BAUDRATE: 460800
   SL_IOSTREAM_EUSART_VCOM_FLOW_CONTROL_TYPE: SL_IOSTREAM_EUSART_UART_FLOW_CTRL_CTS_RTS
 
@@ -28,8 +22,6 @@ c_defines:
 
   SL_IOSTREAM_EUSART_VCOM_RTS_PORT: SL_GPIO_PORT_A
   SL_IOSTREAM_EUSART_VCOM_RTS_PIN: 0
-
-  SL_APPLICATION_PRODUCT_ID: "{0xF4, 0x5E, 0x03, 0x17, 0xD5, 0x84, 0xAD, 0xA4, 0x7D, 0xDA, 0x6C, 0x95, 0x11, 0x2F, 0x24, 0xFA}"
 
   SL_CLOCK_MANAGER_HFXO_CTUNE: 108
   SL_CLOCK_MANAGER_HFXO_FREQ: 39000000

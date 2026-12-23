@@ -1,24 +1,14 @@
 name: NabuCasa Yellow OpenThread RCP
 device: MGM210PA32JIA
 base_project: src/openthread_rcp
-filename: "{manifest_name}_{sdk_version}_{fw_version}_{baudrate}_{fw_variant}"
 sdk: "simplicity_sdk:2026.6.2"
 toolchain: "gcc:14.2.1"
-
-gbl:
-  fw_type: openthread_rcp
-  baudrate: 921600
-  fw_variant: hw_flow
 
 add_components:
   - id: simple_led
     instance: [board_activity]
 
-# SLC validates clock settings before c_defines are patched, use `configuration`
 configuration:
-  SL_CLOCK_MANAGER_PCLK_DIVIDER: SL_CLOCK_MANAGER_PCLK_DIV_MIN
-
-c_defines:
   # SDK bug: the PCLK divider is set to 1 for the MGM210, it is set to 2 everywhere else
   SL_CLOCK_MANAGER_PCLK_DIVIDER: SL_CLOCK_MANAGER_PCLK_DIV_MIN
 

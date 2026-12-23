@@ -1,16 +1,10 @@
 name: SMLIGHT SLZB-MR2U Zigbee NCP
 device: EFR32MG21A020F768IM32
 base_project: src/zigbee_ncp
-filename: "{manifest_name}_{sdk_version}_{fw_version}_{baudrate}_{fw_variant}"
 sdk: "simplicity_sdk:2026.6.2"
 toolchain: "gcc:14.2.1"
 
-gbl:
-  fw_type: zigbee_ncp
-  baudrate: 115200
-  fw_variant: hw_flow
-
-c_defines:
+configuration:
   SL_IOSTREAM_USART_VCOM_BAUDRATE: 115200
   SL_IOSTREAM_USART_VCOM_FLOW_CONTROL_TYPE: usartHwFlowControlCtsAndRts
 

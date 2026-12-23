@@ -1,10 +1,3 @@
-# Python virtual environment for the firmware builder script
-FROM debian:trixie-slim AS python-venv
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/bin/
-COPY requirements.txt /tmp/
-RUN UV_PYTHON_INSTALL_DIR=/opt/pythons uv venv -p 3.14 /opt/venv --no-cache \
-    && uv pip install --python /opt/venv -r /tmp/requirements.txt
-
 # Install slt and all toolchain packages
 FROM debian:trixie-slim AS slt-toolchain
 ARG TARGETARCH
@@ -72,13 +65,12 @@ RUN set -e \
         libpcre2-16-0 \
         libglib2.0-0 \
         libdbus-1-3 \
+        yq \
     && rm -rf /var/lib/apt/lists/* \
     # Fix git permission error when building locally
     && git config --global --add safe.directory '*'
 
-# Copy from parallel stages
-COPY --from=python-venv /opt/pythons /opt/pythons
-COPY --from=python-venv /opt/venv /opt/venv
+# Copy toolchain stage
 COPY --from=slt-toolchain /usr/bin/slt* /usr/bin/
 COPY --from=slt-toolchain /root/.silabs /root/.silabs
 
@@ -89,4 +81,4 @@ ENV PATH="$PATH:/root/.silabs/slt/bin"
 
 WORKDIR /repo
 
-ENTRYPOINT ["/opt/venv/bin/python3", "tools/build_project.py"]
+ENTRYPOINT ["tools/build_project.sh"]

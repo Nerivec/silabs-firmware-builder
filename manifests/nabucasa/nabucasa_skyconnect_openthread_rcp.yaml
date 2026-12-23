@@ -1,16 +1,10 @@
 name: NabuCasa SkyConnect OpenThread RCP
 device: EFR32MG21A020F512IM32
 base_project: src/openthread_rcp
-filename: "{manifest_name}_{sdk_version}_{fw_version}_{baudrate}_{fw_variant}"
 sdk: "simplicity_sdk:2026.6.2"
 toolchain: "gcc:14.2.1"
 
-gbl:
-  fw_type: openthread_rcp
-  baudrate: 921600
-  fw_variant: hw_flow
-
-c_defines:
+configuration:
   SL_IOSTREAM_USART_VCOM_BAUDRATE: 921600
   SL_IOSTREAM_USART_VCOM_FLOW_CONTROL_TYPE: usartHwFlowControlCtsAndRts
 
@@ -28,8 +22,6 @@ c_defines:
 
   SL_IOSTREAM_USART_VCOM_RTS_PORT: SL_GPIO_PORT_B
   SL_IOSTREAM_USART_VCOM_RTS_PIN: 0
-
-  SL_APPLICATION_PRODUCT_ID: "{0xE9, 0x92, 0x67, 0x94, 0xBB, 0x2C, 0x4E, 0xC8, 0x9F, 0x36, 0xD9, 0xC6, 0x79, 0x4A, 0x81, 0xFB}"
 
   SL_CLOCK_MANAGER_HFXO_CTUNE: 133
 
