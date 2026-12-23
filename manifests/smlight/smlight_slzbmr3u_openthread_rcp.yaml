@@ -1,7 +1,7 @@
 name: SMLIGHT SLZB-MR3U OpenThread RCP
 device: EFR32MG24A020F1024IM48
 base_project: src/openthread_rcp
-sdk: "simplicity_sdk:2026.6.2"
+sdk: "simplicity_sdk:2026.12.0"
 toolchain: "gcc:14.2.1"
 
 configuration:

@@ -13,7 +13,7 @@ RUN set -e \
         bzip2 \
         unzip \
     && rm -rf /var/lib/apt/lists/* \
-    && curl -fsSL https://www.silabs.com/documents/public/software/slt-cli-1.2.2-linux-x64.zip -o slt.zip \
+    && curl -fsSL https://www.silabs.com/documents/public/software/slt-cli-1.2.3-linux-x64.zip -o slt.zip \
     && bsdtar -xf slt.zip -C /usr/bin && rm slt.zip \
     && chmod +x /usr/bin/slt \
     && slt --non-interactive install conan
@@ -24,10 +24,10 @@ RUN set -e \
     && slt --non-interactive install \
         cmake/3.30.2 \
         ninja/1.12.1 \
-        commander/1.25.0 \
-        slc-cli/6.0.25 \
-        simplicity-sdk/2026.6.2 \
-        zap/2026.09.18 \
+        commander/1.26.1 \
+        slc-cli/6.0.26 \
+        simplicity-sdk/2026.12.0 \
+        zap/2026.11.13 \
     # Unused, remove to save space
     && slt --non-interactive uninstall --force llvm-arm-toolchain-for-embedded \
     # Clean up download caches to reduce image size

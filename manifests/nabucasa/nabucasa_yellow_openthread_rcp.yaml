@@ -1,7 +1,7 @@
 name: NabuCasa Yellow OpenThread RCP
 device: MGM210PA32JIA
 base_project: src/openthread_rcp
-sdk: "simplicity_sdk:2026.6.2"
+sdk: "simplicity_sdk:2026.12.0"
 toolchain: "gcc:14.2.1"
 
 add_components:

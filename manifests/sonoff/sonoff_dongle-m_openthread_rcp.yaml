@@ -1,7 +1,7 @@
 name: SONOFF Dongle-M OpenThread RCP
 device: EFR32MG24A420F1536IM48
 base_project: src/openthread_rcp
-sdk: "simplicity_sdk:2026.6.2"
+sdk: "simplicity_sdk:2026.12.0"
 toolchain: "gcc:14.2.1"
 
 configuration:
